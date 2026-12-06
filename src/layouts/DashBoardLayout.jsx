@@ -1,20 +1,34 @@
+import { useState } from "react";
+import { Outlet } from "react-router-dom";
+
 import Sidebar from "../component/layout/Sidebar";
 import Header from "../component/layout/Header";
 
-function DashBoardLayout({ children }) {
-  return (
-    <div className="flex min-h-screen bg-slate-100">
-      <Sidebar />
+function DashboardLayout() {
+    const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+    const closeSidebar = () => setIsSidebarOpen(false);
 
-      <div className="flex min-h-screen flex-1 flex-col">
-        <Header />
+    return (
+        <div className="flex min-h-screen bg-[#F5F7FB]">
+            <Sidebar
+                isOpen={isSidebarOpen}
+                onClose={closeSidebar}
+            />
 
-        <main className="flex-1 p-6">
-          {children}
-        </main>
-      </div>
-    </div>
-  );
+            <div className="flex min-h-screen min-w-0 flex-1 flex-col">
+                <Header
+                    onMenuClick={() => setIsSidebarOpen(true)}
+                />
+
+                <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
+                    <Outlet />
+                </main>
+
+                <footer className="border-t border-slate-200 bg-white px-4 py-4 text-center text-xs text-slate-400 sm:px-6">
+                    © {new Date().getFullYear()} iSchool.ng. All rights reserved.
+                </footer>
+            </div>
+        </div>
+    );
 }
-
-export default DashBoardLayout;
+export default DashboardLayout;

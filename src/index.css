@@ -53,3 +53,50 @@ a:focus-visible {
   outline: 3px solid var(--color-secondary);
   outline-offset: 3px;
 }
+
+
+html {
+    min-width: 320px;
+    overflow-x: hidden;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+#root {
+    min-height: 100vh;
+}
+
+img {
+    max-width: 100%;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+
+
+@keyframes demo-headline-rise {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.demo-headline-enter {
+  animation: demo-headline-rise 900ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-headline-enter {
+    animation: none;
+  }
+}
